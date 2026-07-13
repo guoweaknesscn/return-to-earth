@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>重返地球 H5 原型</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="game-shell" aria-label="重返地球">
+      <section class="hud" aria-label="游戏状态">
+        <div class="brand">
+          <span class="brand-mark">返</span>
+          <div>
+            <h1>重返地球</h1>
+            <p>收集三类关键材料，激活飞船返航</p>
+          </div>
+        </div>
+        <div class="meters">
+          <div class="meter">
+            <span>时间</span>
+            <strong id="timeText">60</strong>
+          </div>
+          <div class="meter">
+            <span>护盾</span>
+            <strong id="shieldText">100%</strong>
+          </div>
+          <div class="meter">
+            <span>材料</span>
+            <strong id="progressText">0/6</strong>
+          </div>
+          <div class="meter">
+            <span>激活</span>
+            <strong id="activationText">待命</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="playfield">
+        <div class="map-panel">
+          <div class="map-head">
+            <strong id="objectiveText">定位飞船矩阵</strong>
+            <span id="distanceText">0m</span>
+          </div>
+          <div class="map" id="map" aria-label="荒星地图" tabindex="0">
+            <div class="map-grid" aria-hidden="true"></div>
+            <div class="entities-layer" id="entitiesLayer"></div>
+            <div class="player entity" id="player">
+              <div class="entity-icon" id="playerIcon" aria-hidden="true"></div>
+            </div>
+            <div class="move-marker" id="moveMarker" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="任务信息">
+          <section class="inventory" aria-label="当前持有道具">
+            <div class="inventory-row" id="fuelRow">
+              <span class="material-icon" id="fuelIcon" aria-hidden="true"></span>
+              <span>燃料</span>
+              <strong id="fuelCount">0/2</strong>
+            </div>
+            <div class="inventory-row" id="partsRow">
+              <span class="material-icon" id="partsIcon" aria-hidden="true"></span>
+              <span>维修零件</span>
+              <strong id="partsCount">0/3</strong>
+            </div>
+            <div class="inventory-row" id="keyRow">
+              <span class="material-icon" id="keyIcon" aria-hidden="true"></span>
+              <span>能量钥匙</span>
+              <strong id="keyCount">0/1</strong>
+            </div>
+          </section>
+
+          <section class="action-panel" aria-label="当前动作">
+            <div class="action-copy">
+              <span id="actionLabel">矩阵扫描</span>
+              <strong id="actionText">靠近目标后自动推进</strong>
+            </div>
+            <div class="action-bar" aria-hidden="true">
+              <i id="actionFill"></i>
+            </div>
+          </section>
+
+          <section class="mission-list" aria-label="任务链">
+            <div class="mission is-current" id="missionFuel">
+              <span>1</span>
+              <strong>地心钻机</strong>
+              <small>占领汲取燃料</small>
+            </div>
+            <div class="mission" id="missionParts">
+              <span>2</span>
+              <strong>外星基地</strong>
+              <small>击破机器人取零件</small>
+            </div>
+            <div class="mission" id="missionKey">
+              <span>3</span>
+              <strong>能量之地</strong>
+              <small>击败首领夺钥匙</small>
+            </div>
+            <div class="mission" id="missionShip">
+              <span>4</span>
+              <strong>飞船矩阵</strong>
+              <small>提交材料并守护</small>
+            </div>
+          </section>
+
+          <section class="control-pad" aria-label="移动控制">
+            <button class="pad-btn pad-up" data-dir="up" type="button" aria-label="向上">▲</button>
+            <button class="pad-btn pad-left" data-dir="left" type="button" aria-label="向左">◀</button>
+            <button class="pad-btn pad-right" data-dir="right" type="button" aria-label="向右">▶</button>
+            <button class="pad-btn pad-down" data-dir="down" type="button" aria-label="向下">▼</button>
+          </section>
+        </aside>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <section class="overlay is-visible" id="startOverlay" aria-label="开始游戏">
+        <div class="overlay-panel">
+          <h2>荒星返航</h2>
+          <p>60 秒内取得燃料、维修零件、能量钥匙，回到飞船并守住激活倒计时。</p>
+          <button id="startBtn" type="button">开始行动</button>
+        </div>
+      </section>
+
+      <section class="overlay" id="resultOverlay" aria-label="游戏结果">
+        <div class="overlay-panel">
+          <h2 id="resultTitle">完成</h2>
+          <p id="resultText">飞船已完成激活。</p>
+          <button id="restartBtn" type="button">再来一局</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./src/main.js"></script>
+  </body>
+</html>

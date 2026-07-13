@@ -1,0 +1,19 @@
+{
+  "version": "0.1.0",
+  "generatedAt": "2026-07-01",
+  "style": "重返地球 H5 原型本地 SVG 占位，无英文文字",
+  "assets": [
+    { "id": "bg-planet", "file": "bg-planet.svg", "type": "background", "role": "荒星地表背景" },
+    { "id": "astronaut", "file": "astronaut.svg", "type": "player", "role": "玩家角色" },
+    { "id": "ship-pad", "file": "ship-pad.svg", "type": "matrix", "role": "飞船矩阵停机坪" },
+    { "id": "drill", "file": "drill.svg", "type": "matrix", "role": "地心钻机矩阵" },
+    { "id": "alien-base", "file": "alien-base.svg", "type": "matrix", "role": "外星基地矩阵" },
+    { "id": "energy-altar", "file": "energy-altar.svg", "type": "matrix", "role": "能量之地矩阵" },
+    { "id": "fuel", "file": "fuel.svg", "type": "material", "role": "燃料材料" },
+    { "id": "gear", "file": "gear.svg", "type": "material", "role": "维修零件材料" },
+    { "id": "energy-key", "file": "energy-key.svg", "type": "material", "role": "能量钥匙材料" },
+    { "id": "robot", "file": "robot.svg", "type": "enemy", "role": "机器人" },
+    { "id": "elite-robot", "file": "elite-robot.svg", "type": "enemy", "role": "机器人精英" },
+    { "id": "boss", "file": "boss.svg", "type": "enemy", "role": "能量首领" }
+  ]
+}
